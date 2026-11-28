@@ -1,0 +1,25 @@
+:root { --ink: #122940; --muted: #4b647b; --line: #dce7ef; }
+[data-testid="stAppViewContainer"] { background: #f3f7fb; }
+[data-testid="stMainBlockContainer"] { max-width: 1440px; padding-top: 2.1rem; padding-bottom: 4rem; }
+[data-testid="stSidebar"] { background: #fbfdff; border-right: 1px solid var(--line); }
+[data-testid="stSidebar"] h1 { font-size: 1.65rem; letter-spacing: -0.04em; }
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] { color: var(--muted); }
+[data-testid="stVerticalBlockBorderWrapper"] { background: #fff; border-color: var(--line); border-radius: 15px; }
+[data-testid="stMetric"] { background: #fff; border-color: var(--line); border-radius: 15px; }
+[data-testid="stMetricLabel"] { color: #405b73; }
+[data-testid="stMetricValue"] { color: var(--ink); font-size: clamp(1.32rem, 2.9vw, 2.15rem); letter-spacing: -0.045em; }
+h2, h3 { letter-spacing: -.032em; }
+.market-hero { color: #fff; background: linear-gradient(112deg,#11263f 0%,#18385a 62%,#105f61 100%);
+  border: 1px solid #204769; border-radius: 21px; padding: 1.55rem 1.8rem; overflow: hidden; }
+.market-hero header { color: #a4e3df; font-weight: 650; font-size: .84rem; letter-spacing: .075em; text-transform: uppercase; }
+.market-hero h1 { color: white; font-size: clamp(1.85rem,4vw,3rem); letter-spacing: -.045em; line-height: 1.08; padding: .39rem 0; margin: 0; }
+.market-hero p { color: #d8e9f6; font-size: .95rem; margin: .35rem 0 0; }
+[data-testid="stChatMessage"] { background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.st-key-dashboard_view [role="radiogroup"] { gap: .35rem; padding: .25rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.st-key-dashboard_view [role="radiogroup"] label { margin: 0; border-radius: 10px; padding: .35rem .64rem; }
+.st-key-dashboard_view [role="radiogroup"] label:has(input:checked) { background: #e0f3ef; }
+.st-key-dashboard_view [role="radiogroup"] label:has(input:checked) p { color: #065a50; font-weight: 660; }
+@media (max-width: 700px) {
+  [data-testid="stMainBlockContainer"] { padding-top: 1.45rem; padding-left: 1rem; padding-right: 1rem; }
+  .market-hero { padding: 1.15rem; border-radius: 15px; }
+}

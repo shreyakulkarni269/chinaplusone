@@ -1,0 +1,5 @@
+-r requirements-app.txt
+psycopg[binary]==3.3.9
+certifi==2026.11.20
+langgraph==1.2.24
+google-genai==1.75.0
