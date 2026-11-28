@@ -5,12 +5,12 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 
-INK = "#122940"
-TEAL = "#087A69"
-BLUE = "#315FA9"
-SLATE = "#8A9EB4"
-AMBER = "#A95115"
-GRID = "#E6EDF4"
+INK = "#241929"
+TEAL = "#276A53"
+BLUE = "#793CA0"
+SLATE = "#AD9BAC"
+AMBER = "#AD5436"
+GRID = "#EDE0EB"
 
 
 def style(figure, height=320):
@@ -26,7 +26,7 @@ def opportunity(market, threshold):
     frame = market.dropna(subset=["probability", "annual_share"]).copy()
     frame["classification"] = frame["recommended"].map({True: "Recommended", False: "Other scored suppliers"})
     figure = px.scatter(frame, x="annual_share", y="probability", color="classification", hover_name="country",
-                        color_discrete_map={"Recommended": TEAL, "Other scored suppliers": SLATE},
+                        color_discrete_map={"Recommended": BLUE, "Other scored suppliers": SLATE},
                         labels={"annual_share": "Prior-year market share", "probability": "Forecast probability"},
                         hover_data={"annual_share": ":.1%", "probability": ":.1%", "ytd_share_change_pp": ":+.1f"})
     figure.update_traces(marker=dict(size=9, opacity=0.90, line=dict(width=1, color="white")))
@@ -52,7 +52,7 @@ def dependency(history):
 def exposure(markets):
     ranked = markets.dropna(subset=["china_imports"]).head(10).iloc[::-1]
     figure = px.bar(ranked, x="china_imports", y="hs6", orientation="h", color="recommended",
-                    color_continuous_scale=["#A9BED5", TEAL], hover_name="product",
+                    color_continuous_scale=["#E3CEE8", BLUE], hover_name="product",
                     labels={"china_imports": "Estimated imports from China (USD)", "hs6": "Product code",
                             "recommended": "Qualified suppliers"},
                     hover_data={"china_share": ":.1%", "china_imports": ":$,.0f", "imports": ":$,.0f"})
@@ -73,7 +73,7 @@ def compare(rows):
 
 def scenario(comparison):
     figure = go.Figure()
-    for label, key, color in (("Recorded", "Recorded share", BLUE), ("Scenario", "Scenario share", TEAL)):
+    for label, key, color in (("Recorded", "Recorded share", "#AC98B7"), ("Scenario", "Scenario share", BLUE)):
         figure.add_bar(x=comparison["Country"], y=comparison[key], name=label, marker_color=color,
                        hovertemplate="%{x}: %{y:.1%}<extra></extra>")
     figure.update_layout(barmode="group")
