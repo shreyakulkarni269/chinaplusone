@@ -1,0 +1,1425 @@
+{
+  "source": "GDELT 1.0 Event Database",
+  "table": "cpo_dev_gold.geopolitical_risk",
+  "window_start": "2024-01-01",
+  "window_end": "2024-02-14",
+  "archive_days": 45,
+  "countries": {
+    "4": {
+      "iso3": "AFG",
+      "coded_events": 20971,
+      "material_conflict_events": 3405,
+      "observed_event_days": 45
+    },
+    "8": {
+      "iso3": "ALB",
+      "coded_events": 3300,
+      "material_conflict_events": 286,
+      "observed_event_days": 45
+    },
+    "10": {
+      "iso3": "ATA",
+      "coded_events": 907,
+      "material_conflict_events": 76,
+      "observed_event_days": 45
+    },
+    "12": {
+      "iso3": "DZA",
+      "coded_events": 3391,
+      "material_conflict_events": 274,
+      "observed_event_days": 45
+    },
+    "16": {
+      "iso3": "ASM",
+      "coded_events": 244,
+      "material_conflict_events": 25,
+      "observed_event_days": 35
+    },
+    "20": {
+      "iso3": "AND",
+      "coded_events": 113,
+      "material_conflict_events": 12,
+      "observed_event_days": 23
+    },
+    "24": {
+      "iso3": "AGO",
+      "coded_events": 2865,
+      "material_conflict_events": 394,
+      "observed_event_days": 45
+    },
+    "28": {
+      "iso3": "ATG",
+      "coded_events": 999,
+      "material_conflict_events": 101,
+      "observed_event_days": 45
+    },
+    "31": {
+      "iso3": "AZE",
+      "coded_events": 15750,
+      "material_conflict_events": 1511,
+      "observed_event_days": 45
+    },
+    "32": {
+      "iso3": "ARG",
+      "coded_events": 7899,
+      "material_conflict_events": 765,
+      "observed_event_days": 45
+    },
+    "36": {
+      "iso3": "AUS",
+      "coded_events": 121768,
+      "material_conflict_events": 13316,
+      "observed_event_days": 45
+    },
+    "40": {
+      "iso3": "AUT",
+      "coded_events": 6726,
+      "material_conflict_events": 644,
+      "observed_event_days": 45
+    },
+    "44": {
+      "iso3": "BHS",
+      "coded_events": 6715,
+      "material_conflict_events": 1136,
+      "observed_event_days": 45
+    },
+    "48": {
+      "iso3": "BHR",
+      "coded_events": 4752,
+      "material_conflict_events": 407,
+      "observed_event_days": 45
+    },
+    "50": {
+      "iso3": "BGD",
+      "coded_events": 28357,
+      "material_conflict_events": 4054,
+      "observed_event_days": 45
+    },
+    "51": {
+      "iso3": "ARM",
+      "coded_events": 12348,
+      "material_conflict_events": 1241,
+      "observed_event_days": 45
+    },
+    "52": {
+      "iso3": "BRB",
+      "coded_events": 2811,
+      "material_conflict_events": 198,
+      "observed_event_days": 45
+    },
+    "56": {
+      "iso3": "BEL",
+      "coded_events": 14956,
+      "material_conflict_events": 1273,
+      "observed_event_days": 45
+    },
+    "60": {
+      "iso3": "BMU",
+      "coded_events": 1908,
+      "material_conflict_events": 88,
+      "observed_event_days": 45
+    },
+    "64": {
+      "iso3": "BTN",
+      "coded_events": 2294,
+      "material_conflict_events": 94,
+      "observed_event_days": 45
+    },
+    "68": {
+      "iso3": "BOL",
+      "coded_events": 1385,
+      "material_conflict_events": 130,
+      "observed_event_days": 45
+    },
+    "70": {
+      "iso3": "BIH",
+      "coded_events": 1072,
+      "material_conflict_events": 226,
+      "observed_event_days": 44
+    },
+    "72": {
+      "iso3": "BWA",
+      "coded_events": 1463,
+      "material_conflict_events": 134,
+      "observed_event_days": 45
+    },
+    "76": {
+      "iso3": "BRA",
+      "coded_events": 13463,
+      "material_conflict_events": 1436,
+      "observed_event_days": 45
+    },
+    "84": {
+      "iso3": "BLZ",
+      "coded_events": 3483,
+      "material_conflict_events": 491,
+      "observed_event_days": 45
+    },
+    "86": {
+      "iso3": "IOT",
+      "coded_events": 35,
+      "material_conflict_events": 2,
+      "observed_event_days": 6
+    },
+    "90": {
+      "iso3": "SLB",
+      "coded_events": 744,
+      "material_conflict_events": 44,
+      "observed_event_days": 41
+    },
+    "92": {
+      "iso3": "VGB",
+      "coded_events": 260,
+      "material_conflict_events": 28,
+      "observed_event_days": 35
+    },
+    "96": {
+      "iso3": "BRN",
+      "coded_events": 3074,
+      "material_conflict_events": 174,
+      "observed_event_days": 45
+    },
+    "100": {
+      "iso3": "BGR",
+      "coded_events": 5145,
+      "material_conflict_events": 419,
+      "observed_event_days": 45
+    },
+    "104": {
+      "iso3": "MMR",
+      "coded_events": 8899,
+      "material_conflict_events": 3305,
+      "observed_event_days": 45
+    },
+    "108": {
+      "iso3": "BDI",
+      "coded_events": 1128,
+      "material_conflict_events": 235,
+      "observed_event_days": 45
+    },
+    "112": {
+      "iso3": "BLR",
+      "coded_events": 5527,
+      "material_conflict_events": 777,
+      "observed_event_days": 45
+    },
+    "116": {
+      "iso3": "KHM",
+      "coded_events": 10260,
+      "material_conflict_events": 826,
+      "observed_event_days": 45
+    },
+    "120": {
+      "iso3": "CMR",
+      "coded_events": 2303,
+      "material_conflict_events": 379,
+      "observed_event_days": 45
+    },
+    "124": {
+      "iso3": "CAN",
+      "coded_events": 133290,
+      "material_conflict_events": 15413,
+      "observed_event_days": 45
+    },
+    "132": {
+      "iso3": "CPV",
+      "coded_events": 637,
+      "material_conflict_events": 37,
+      "observed_event_days": 42
+    },
+    "136": {
+      "iso3": "CYM",
+      "coded_events": 719,
+      "material_conflict_events": 89,
+      "observed_event_days": 43
+    },
+    "140": {
+      "iso3": "CAF",
+      "coded_events": 784,
+      "material_conflict_events": 75,
+      "observed_event_days": 44
+    },
+    "144": {
+      "iso3": "LKA",
+      "coded_events": 14936,
+      "material_conflict_events": 1880,
+      "observed_event_days": 45
+    },
+    "148": {
+      "iso3": "TCD",
+      "coded_events": 3295,
+      "material_conflict_events": 484,
+      "observed_event_days": 45
+    },
+    "152": {
+      "iso3": "CHL",
+      "coded_events": 5483,
+      "material_conflict_events": 675,
+      "observed_event_days": 45
+    },
+    "156": {
+      "iso3": "CHN",
+      "coded_events": 139658,
+      "material_conflict_events": 12944,
+      "observed_event_days": 45
+    },
+    "158": {
+      "iso3": "TWN",
+      "coded_events": 24462,
+      "material_conflict_events": 2051,
+      "observed_event_days": 45
+    },
+    "162": {
+      "iso3": "CXR",
+      "coded_events": 32,
+      "material_conflict_events": 9,
+      "observed_event_days": 12
+    },
+    "170": {
+      "iso3": "COL",
+      "coded_events": 7750,
+      "material_conflict_events": 1477,
+      "observed_event_days": 45
+    },
+    "174": {
+      "iso3": "COM",
+      "coded_events": 595,
+      "material_conflict_events": 67,
+      "observed_event_days": 34
+    },
+    "175": {
+      "iso3": "MYT",
+      "coded_events": 97,
+      "material_conflict_events": 8,
+      "observed_event_days": 16
+    },
+    "178": {
+      "iso3": "COG",
+      "coded_events": 3056,
+      "material_conflict_events": 444,
+      "observed_event_days": 45
+    },
+    "180": {
+      "iso3": "COD",
+      "coded_events": 2454,
+      "material_conflict_events": 442,
+      "observed_event_days": 45
+    },
+    "184": {
+      "iso3": "COK",
+      "coded_events": 918,
+      "material_conflict_events": 59,
+      "observed_event_days": 43
+    },
+    "188": {
+      "iso3": "CRI",
+      "coded_events": 1859,
+      "material_conflict_events": 216,
+      "observed_event_days": 45
+    },
+    "191": {
+      "iso3": "HRV",
+      "coded_events": 1683,
+      "material_conflict_events": 161,
+      "observed_event_days": 45
+    },
+    "192": {
+      "iso3": "CUB",
+      "coded_events": 6772,
+      "material_conflict_events": 688,
+      "observed_event_days": 45
+    },
+    "196": {
+      "iso3": "CYP",
+      "coded_events": 6252,
+      "material_conflict_events": 618,
+      "observed_event_days": 45
+    },
+    "203": {
+      "iso3": "CZE",
+      "coded_events": 5173,
+      "material_conflict_events": 671,
+      "observed_event_days": 45
+    },
+    "204": {
+      "iso3": "BEN",
+      "coded_events": 2130,
+      "material_conflict_events": 214,
+      "observed_event_days": 45
+    },
+    "208": {
+      "iso3": "DNK",
+      "coded_events": 10710,
+      "material_conflict_events": 717,
+      "observed_event_days": 45
+    },
+    "212": {
+      "iso3": "DMA",
+      "coded_events": 449,
+      "material_conflict_events": 43,
+      "observed_event_days": 44
+    },
+    "214": {
+      "iso3": "DOM",
+      "coded_events": 2144,
+      "material_conflict_events": 219,
+      "observed_event_days": 45
+    },
+    "218": {
+      "iso3": "ECU",
+      "coded_events": 7318,
+      "material_conflict_events": 2239,
+      "observed_event_days": 45
+    },
+    "222": {
+      "iso3": "SLV",
+      "coded_events": 3926,
+      "material_conflict_events": 991,
+      "observed_event_days": 45
+    },
+    "226": {
+      "iso3": "GNQ",
+      "coded_events": 499,
+      "material_conflict_events": 67,
+      "observed_event_days": 43
+    },
+    "231": {
+      "iso3": "ETH",
+      "coded_events": 13968,
+      "material_conflict_events": 1237,
+      "observed_event_days": 45
+    },
+    "232": {
+      "iso3": "ERI",
+      "coded_events": 1607,
+      "material_conflict_events": 232,
+      "observed_event_days": 45
+    },
+    "233": {
+      "iso3": "EST",
+      "coded_events": 4002,
+      "material_conflict_events": 299,
+      "observed_event_days": 45
+    },
+    "234": {
+      "iso3": "FRO",
+      "coded_events": 114,
+      "material_conflict_events": 15,
+      "observed_event_days": 31
+    },
+    "238": {
+      "iso3": "FLK",
+      "coded_events": 28,
+      "material_conflict_events": 0,
+      "observed_event_days": 10
+    },
+    "242": {
+      "iso3": "FJI",
+      "coded_events": 3843,
+      "material_conflict_events": 247,
+      "observed_event_days": 45
+    },
+    "246": {
+      "iso3": "FIN",
+      "coded_events": 9172,
+      "material_conflict_events": 780,
+      "observed_event_days": 45
+    },
+    "250": {
+      "iso3": "FRA",
+      "coded_events": 65217,
+      "material_conflict_events": 7187,
+      "observed_event_days": 45
+    },
+    "254": {
+      "iso3": "GUF",
+      "coded_events": 52,
+      "material_conflict_events": 2,
+      "observed_event_days": 16
+    },
+    "258": {
+      "iso3": "PYF",
+      "coded_events": 180,
+      "material_conflict_events": 3,
+      "observed_event_days": 31
+    },
+    "262": {
+      "iso3": "DJI",
+      "coded_events": 23695,
+      "material_conflict_events": 6522,
+      "observed_event_days": 45
+    },
+    "266": {
+      "iso3": "GAB",
+      "coded_events": 369,
+      "material_conflict_events": 29,
+      "observed_event_days": 37
+    },
+    "268": {
+      "iso3": "GEO",
+      "coded_events": 1744,
+      "material_conflict_events": 207,
+      "observed_event_days": 45
+    },
+    "270": {
+      "iso3": "GMB",
+      "coded_events": 3054,
+      "material_conflict_events": 427,
+      "observed_event_days": 45
+    },
+    "275": {
+      "iso3": "PSE",
+      "coded_events": 22812,
+      "material_conflict_events": 7821,
+      "observed_event_days": 45
+    },
+    "276": {
+      "iso3": "DEU",
+      "coded_events": 54298,
+      "material_conflict_events": 5796,
+      "observed_event_days": 45
+    },
+    "288": {
+      "iso3": "GHA",
+      "coded_events": 31384,
+      "material_conflict_events": 2713,
+      "observed_event_days": 45
+    },
+    "292": {
+      "iso3": "GIB",
+      "coded_events": 768,
+      "material_conflict_events": 127,
+      "observed_event_days": 45
+    },
+    "296": {
+      "iso3": "KIR",
+      "coded_events": 240,
+      "material_conflict_events": 29,
+      "observed_event_days": 30
+    },
+    "300": {
+      "iso3": "GRC",
+      "coded_events": 17027,
+      "material_conflict_events": 1685,
+      "observed_event_days": 45
+    },
+    "304": {
+      "iso3": "GRL",
+      "coded_events": 807,
+      "material_conflict_events": 73,
+      "observed_event_days": 45
+    },
+    "308": {
+      "iso3": "GRD",
+      "coded_events": 1495,
+      "material_conflict_events": 114,
+      "observed_event_days": 45
+    },
+    "312": {
+      "iso3": "GLP",
+      "coded_events": 81,
+      "material_conflict_events": 6,
+      "observed_event_days": 17
+    },
+    "316": {
+      "iso3": "GUM",
+      "coded_events": 2607,
+      "material_conflict_events": 367,
+      "observed_event_days": 45
+    },
+    "320": {
+      "iso3": "GTM",
+      "coded_events": 3460,
+      "material_conflict_events": 495,
+      "observed_event_days": 45
+    },
+    "328": {
+      "iso3": "GUY",
+      "coded_events": 6033,
+      "material_conflict_events": 500,
+      "observed_event_days": 45
+    },
+    "332": {
+      "iso3": "HTI",
+      "coded_events": 6356,
+      "material_conflict_events": 1269,
+      "observed_event_days": 45
+    },
+    "336": {
+      "iso3": "VAT",
+      "coded_events": 1446,
+      "material_conflict_events": 77,
+      "observed_event_days": 45
+    },
+    "340": {
+      "iso3": "HND",
+      "coded_events": 1485,
+      "material_conflict_events": 332,
+      "observed_event_days": 44
+    },
+    "344": {
+      "iso3": "HKG",
+      "coded_events": 6800,
+      "material_conflict_events": 676,
+      "observed_event_days": 45
+    },
+    "348": {
+      "iso3": "HUN",
+      "coded_events": 12182,
+      "material_conflict_events": 809,
+      "observed_event_days": 45
+    },
+    "352": {
+      "iso3": "ISL",
+      "coded_events": 2851,
+      "material_conflict_events": 410,
+      "observed_event_days": 45
+    },
+    "356": {
+      "iso3": "IND",
+      "coded_events": 275181,
+      "material_conflict_events": 32217,
+      "observed_event_days": 45
+    },
+    "360": {
+      "iso3": "IDN",
+      "coded_events": 23656,
+      "material_conflict_events": 2018,
+      "observed_event_days": 45
+    },
+    "364": {
+      "iso3": "IRN",
+      "coded_events": 82813,
+      "material_conflict_events": 22019,
+      "observed_event_days": 45
+    },
+    "368": {
+      "iso3": "IRQ",
+      "coded_events": 29826,
+      "material_conflict_events": 9134,
+      "observed_event_days": 45
+    },
+    "372": {
+      "iso3": "IRL",
+      "coded_events": 61528,
+      "material_conflict_events": 7192,
+      "observed_event_days": 45
+    },
+    "376": {
+      "iso3": "ISR",
+      "coded_events": 369847,
+      "material_conflict_events": 84147,
+      "observed_event_days": 45
+    },
+    "380": {
+      "iso3": "ITA",
+      "coded_events": 34595,
+      "material_conflict_events": 3520,
+      "observed_event_days": 45
+    },
+    "384": {
+      "iso3": "CIV",
+      "coded_events": 1719,
+      "material_conflict_events": 177,
+      "observed_event_days": 44
+    },
+    "388": {
+      "iso3": "JAM",
+      "coded_events": 10202,
+      "material_conflict_events": 1426,
+      "observed_event_days": 45
+    },
+    "392": {
+      "iso3": "JPN",
+      "coded_events": 43122,
+      "material_conflict_events": 4565,
+      "observed_event_days": 45
+    },
+    "398": {
+      "iso3": "KAZ",
+      "coded_events": 5090,
+      "material_conflict_events": 300,
+      "observed_event_days": 45
+    },
+    "400": {
+      "iso3": "JOR",
+      "coded_events": 19799,
+      "material_conflict_events": 3557,
+      "observed_event_days": 45
+    },
+    "404": {
+      "iso3": "KEN",
+      "coded_events": 30563,
+      "material_conflict_events": 3726,
+      "observed_event_days": 45
+    },
+    "408": {
+      "iso3": "PRK",
+      "coded_events": 13372,
+      "material_conflict_events": 2801,
+      "observed_event_days": 45
+    },
+    "410": {
+      "iso3": "KOR",
+      "coded_events": 27569,
+      "material_conflict_events": 3628,
+      "observed_event_days": 45
+    },
+    "414": {
+      "iso3": "KWT",
+      "coded_events": 4406,
+      "material_conflict_events": 436,
+      "observed_event_days": 45
+    },
+    "417": {
+      "iso3": "KGZ",
+      "coded_events": 2832,
+      "material_conflict_events": 280,
+      "observed_event_days": 45
+    },
+    "418": {
+      "iso3": "LAO",
+      "coded_events": 4294,
+      "material_conflict_events": 232,
+      "observed_event_days": 45
+    },
+    "422": {
+      "iso3": "LBN",
+      "coded_events": 26774,
+      "material_conflict_events": 7955,
+      "observed_event_days": 45
+    },
+    "426": {
+      "iso3": "LSO",
+      "coded_events": 882,
+      "material_conflict_events": 98,
+      "observed_event_days": 39
+    },
+    "428": {
+      "iso3": "LVA",
+      "coded_events": 2962,
+      "material_conflict_events": 296,
+      "observed_event_days": 45
+    },
+    "430": {
+      "iso3": "LBR",
+      "coded_events": 9509,
+      "material_conflict_events": 822,
+      "observed_event_days": 45
+    },
+    "434": {
+      "iso3": "LBY",
+      "coded_events": 3293,
+      "material_conflict_events": 379,
+      "observed_event_days": 45
+    },
+    "438": {
+      "iso3": "LIE",
+      "coded_events": 141,
+      "material_conflict_events": 9,
+      "observed_event_days": 28
+    },
+    "440": {
+      "iso3": "LTU",
+      "coded_events": 5218,
+      "material_conflict_events": 382,
+      "observed_event_days": 45
+    },
+    "442": {
+      "iso3": "LUX",
+      "coded_events": 2012,
+      "material_conflict_events": 109,
+      "observed_event_days": 45
+    },
+    "446": {
+      "iso3": "MAC",
+      "coded_events": 625,
+      "material_conflict_events": 18,
+      "observed_event_days": 43
+    },
+    "450": {
+      "iso3": "MDG",
+      "coded_events": 993,
+      "material_conflict_events": 78,
+      "observed_event_days": 45
+    },
+    "454": {
+      "iso3": "MWI",
+      "coded_events": 5134,
+      "material_conflict_events": 513,
+      "observed_event_days": 45
+    },
+    "458": {
+      "iso3": "MYS",
+      "coded_events": 20575,
+      "material_conflict_events": 1984,
+      "observed_event_days": 45
+    },
+    "462": {
+      "iso3": "MDV",
+      "coded_events": 7835,
+      "material_conflict_events": 551,
+      "observed_event_days": 45
+    },
+    "466": {
+      "iso3": "MLI",
+      "coded_events": 2587,
+      "material_conflict_events": 382,
+      "observed_event_days": 45
+    },
+    "470": {
+      "iso3": "MLT",
+      "coded_events": 6695,
+      "material_conflict_events": 565,
+      "observed_event_days": 45
+    },
+    "474": {
+      "iso3": "MTQ",
+      "coded_events": 103,
+      "material_conflict_events": 5,
+      "observed_event_days": 28
+    },
+    "478": {
+      "iso3": "MRT",
+      "coded_events": 747,
+      "material_conflict_events": 75,
+      "observed_event_days": 45
+    },
+    "480": {
+      "iso3": "MUS",
+      "coded_events": 1685,
+      "material_conflict_events": 79,
+      "observed_event_days": 45
+    },
+    "484": {
+      "iso3": "MEX",
+      "coded_events": 29750,
+      "material_conflict_events": 5070,
+      "observed_event_days": 45
+    },
+    "492": {
+      "iso3": "MCO",
+      "coded_events": 945,
+      "material_conflict_events": 63,
+      "observed_event_days": 45
+    },
+    "496": {
+      "iso3": "MNG",
+      "coded_events": 1381,
+      "material_conflict_events": 100,
+      "observed_event_days": 45
+    },
+    "498": {
+      "iso3": "MDA",
+      "coded_events": 2894,
+      "material_conflict_events": 190,
+      "observed_event_days": 45
+    },
+    "499": {
+      "iso3": "MNE",
+      "coded_events": 396,
+      "material_conflict_events": 49,
+      "observed_event_days": 37
+    },
+    "500": {
+      "iso3": "MSR",
+      "coded_events": 154,
+      "material_conflict_events": 6,
+      "observed_event_days": 28
+    },
+    "504": {
+      "iso3": "MAR",
+      "coded_events": 4454,
+      "material_conflict_events": 400,
+      "observed_event_days": 45
+    },
+    "508": {
+      "iso3": "MOZ",
+      "coded_events": 2053,
+      "material_conflict_events": 272,
+      "observed_event_days": 45
+    },
+    "512": {
+      "iso3": "OMN",
+      "coded_events": 3932,
+      "material_conflict_events": 302,
+      "observed_event_days": 45
+    },
+    "516": {
+      "iso3": "NAM",
+      "coded_events": 4234,
+      "material_conflict_events": 384,
+      "observed_event_days": 45
+    },
+    "520": {
+      "iso3": "NRU",
+      "coded_events": 1287,
+      "material_conflict_events": 231,
+      "observed_event_days": 34
+    },
+    "524": {
+      "iso3": "NPL",
+      "coded_events": 10202,
+      "material_conflict_events": 1102,
+      "observed_event_days": 45
+    },
+    "528": {
+      "iso3": "NLD",
+      "coded_events": 17903,
+      "material_conflict_events": 1969,
+      "observed_event_days": 45
+    },
+    "530": {
+      "iso3": "ANT",
+      "coded_events": 21,
+      "material_conflict_events": 4,
+      "observed_event_days": 6
+    },
+    "533": {
+      "iso3": "ABW",
+      "coded_events": 318,
+      "material_conflict_events": 27,
+      "observed_event_days": 40
+    },
+    "540": {
+      "iso3": "NCL",
+      "coded_events": 208,
+      "material_conflict_events": 16,
+      "observed_event_days": 33
+    },
+    "548": {
+      "iso3": "VUT",
+      "coded_events": 610,
+      "material_conflict_events": 17,
+      "observed_event_days": 40
+    },
+    "554": {
+      "iso3": "NZL",
+      "coded_events": 24556,
+      "material_conflict_events": 2088,
+      "observed_event_days": 45
+    },
+    "558": {
+      "iso3": "NIC",
+      "coded_events": 4001,
+      "material_conflict_events": 919,
+      "observed_event_days": 45
+    },
+    "562": {
+      "iso3": "NER",
+      "coded_events": 5761,
+      "material_conflict_events": 848,
+      "observed_event_days": 45
+    },
+    "566": {
+      "iso3": "NGA",
+      "coded_events": 155765,
+      "material_conflict_events": 22870,
+      "observed_event_days": 45
+    },
+    "570": {
+      "iso3": "NIU",
+      "coded_events": 36,
+      "material_conflict_events": 2,
+      "observed_event_days": 13
+    },
+    "574": {
+      "iso3": "NFK",
+      "coded_events": 15,
+      "material_conflict_events": 3,
+      "observed_event_days": 4
+    },
+    "578": {
+      "iso3": "NOR",
+      "coded_events": 9551,
+      "material_conflict_events": 854,
+      "observed_event_days": 45
+    },
+    "580": {
+      "iso3": "MNP",
+      "coded_events": 38,
+      "material_conflict_events": 0,
+      "observed_event_days": 16
+    },
+    "583": {
+      "iso3": "FSM",
+      "coded_events": 207,
+      "material_conflict_events": 6,
+      "observed_event_days": 38
+    },
+    "584": {
+      "iso3": "MHL",
+      "coded_events": 649,
+      "material_conflict_events": 81,
+      "observed_event_days": 43
+    },
+    "585": {
+      "iso3": "PLW",
+      "coded_events": 340,
+      "material_conflict_events": 30,
+      "observed_event_days": 34
+    },
+    "586": {
+      "iso3": "PAK",
+      "coded_events": 92162,
+      "material_conflict_events": 17407,
+      "observed_event_days": 45
+    },
+    "591": {
+      "iso3": "PAN",
+      "coded_events": 3229,
+      "material_conflict_events": 443,
+      "observed_event_days": 45
+    },
+    "598": {
+      "iso3": "PNG",
+      "coded_events": 3563,
+      "material_conflict_events": 423,
+      "observed_event_days": 45
+    },
+    "600": {
+      "iso3": "PRY",
+      "coded_events": 618,
+      "material_conflict_events": 59,
+      "observed_event_days": 44
+    },
+    "604": {
+      "iso3": "PER",
+      "coded_events": 4570,
+      "material_conflict_events": 752,
+      "observed_event_days": 45
+    },
+    "608": {
+      "iso3": "PHL",
+      "coded_events": 43916,
+      "material_conflict_events": 4104,
+      "observed_event_days": 45
+    },
+    "612": {
+      "iso3": "PCN",
+      "coded_events": 50,
+      "material_conflict_events": 4,
+      "observed_event_days": 13
+    },
+    "616": {
+      "iso3": "POL",
+      "coded_events": 15958,
+      "material_conflict_events": 1963,
+      "observed_event_days": 45
+    },
+    "620": {
+      "iso3": "PRT",
+      "coded_events": 5797,
+      "material_conflict_events": 657,
+      "observed_event_days": 45
+    },
+    "624": {
+      "iso3": "GNB",
+      "coded_events": 220,
+      "material_conflict_events": 30,
+      "observed_event_days": 33
+    },
+    "626": {
+      "iso3": "TLS",
+      "coded_events": 1177,
+      "material_conflict_events": 48,
+      "observed_event_days": 41
+    },
+    "630": {
+      "iso3": "PRI",
+      "coded_events": 2369,
+      "material_conflict_events": 248,
+      "observed_event_days": 45
+    },
+    "634": {
+      "iso3": "QAT",
+      "coded_events": 22954,
+      "material_conflict_events": 1532,
+      "observed_event_days": 45
+    },
+    "638": {
+      "iso3": "REU",
+      "coded_events": 284,
+      "material_conflict_events": 25,
+      "observed_event_days": 43
+    },
+    "642": {
+      "iso3": "ROU",
+      "coded_events": 8691,
+      "material_conflict_events": 535,
+      "observed_event_days": 45
+    },
+    "643": {
+      "iso3": "RUS",
+      "coded_events": 123772,
+      "material_conflict_events": 27865,
+      "observed_event_days": 45
+    },
+    "646": {
+      "iso3": "RWA",
+      "coded_events": 9690,
+      "material_conflict_events": 986,
+      "observed_event_days": 45
+    },
+    "654": {
+      "iso3": "SHN",
+      "coded_events": 41,
+      "material_conflict_events": 2,
+      "observed_event_days": 10
+    },
+    "659": {
+      "iso3": "KNA",
+      "coded_events": 120,
+      "material_conflict_events": 26,
+      "observed_event_days": 26
+    },
+    "660": {
+      "iso3": "AIA",
+      "coded_events": 94,
+      "material_conflict_events": 4,
+      "observed_event_days": 19
+    },
+    "662": {
+      "iso3": "LCA",
+      "coded_events": 480,
+      "material_conflict_events": 38,
+      "observed_event_days": 39
+    },
+    "663": {
+      "iso3": "MAF",
+      "coded_events": 35,
+      "material_conflict_events": 1,
+      "observed_event_days": 13
+    },
+    "666": {
+      "iso3": "SPM",
+      "coded_events": 2,
+      "material_conflict_events": 0,
+      "observed_event_days": 2
+    },
+    "670": {
+      "iso3": "VCT",
+      "coded_events": 1273,
+      "material_conflict_events": 126,
+      "observed_event_days": 43
+    },
+    "674": {
+      "iso3": "SMR",
+      "coded_events": 41,
+      "material_conflict_events": 5,
+      "observed_event_days": 17
+    },
+    "678": {
+      "iso3": "STP",
+      "coded_events": 13,
+      "material_conflict_events": 0,
+      "observed_event_days": 6
+    },
+    "682": {
+      "iso3": "SAU",
+      "coded_events": 27557,
+      "material_conflict_events": 2263,
+      "observed_event_days": 45
+    },
+    "686": {
+      "iso3": "SEN",
+      "coded_events": 5133,
+      "material_conflict_events": 843,
+      "observed_event_days": 45
+    },
+    "688": {
+      "iso3": "SRB",
+      "coded_events": 2148,
+      "material_conflict_events": 254,
+      "observed_event_days": 45
+    },
+    "690": {
+      "iso3": "SYC",
+      "coded_events": 1854,
+      "material_conflict_events": 81,
+      "observed_event_days": 45
+    },
+    "694": {
+      "iso3": "SLE",
+      "coded_events": 4340,
+      "material_conflict_events": 436,
+      "observed_event_days": 45
+    },
+    "702": {
+      "iso3": "SGP",
+      "coded_events": 12737,
+      "material_conflict_events": 1005,
+      "observed_event_days": 45
+    },
+    "704": {
+      "iso3": "VNM",
+      "coded_events": 26176,
+      "material_conflict_events": 1882,
+      "observed_event_days": 45
+    },
+    "705": {
+      "iso3": "SVN",
+      "coded_events": 912,
+      "material_conflict_events": 60,
+      "observed_event_days": 42
+    },
+    "706": {
+      "iso3": "SOM",
+      "coded_events": 14604,
+      "material_conflict_events": 2010,
+      "observed_event_days": 45
+    },
+    "710": {
+      "iso3": "ZAF",
+      "coded_events": 65249,
+      "material_conflict_events": 9281,
+      "observed_event_days": 45
+    },
+    "716": {
+      "iso3": "ZWE",
+      "coded_events": 17071,
+      "material_conflict_events": 2243,
+      "observed_event_days": 45
+    },
+    "724": {
+      "iso3": "ESP",
+      "coded_events": 28026,
+      "material_conflict_events": 3070,
+      "observed_event_days": 45
+    },
+    "728": {
+      "iso3": "SSD",
+      "coded_events": 3337,
+      "material_conflict_events": 600,
+      "observed_event_days": 45
+    },
+    "729": {
+      "iso3": "SDN",
+      "coded_events": 14312,
+      "material_conflict_events": 2836,
+      "observed_event_days": 45
+    },
+    "732": {
+      "iso3": "ESH",
+      "coded_events": 102,
+      "material_conflict_events": 21,
+      "observed_event_days": 31
+    },
+    "740": {
+      "iso3": "SUR",
+      "coded_events": 575,
+      "material_conflict_events": 116,
+      "observed_event_days": 40
+    },
+    "744": {
+      "iso3": "SJM",
+      "coded_events": 127,
+      "material_conflict_events": 10,
+      "observed_event_days": 31
+    },
+    "748": {
+      "iso3": "SWZ",
+      "coded_events": 766,
+      "material_conflict_events": 76,
+      "observed_event_days": 42
+    },
+    "752": {
+      "iso3": "SWE",
+      "coded_events": 14198,
+      "material_conflict_events": 1334,
+      "observed_event_days": 45
+    },
+    "756": {
+      "iso3": "CHE",
+      "coded_events": 26565,
+      "material_conflict_events": 1947,
+      "observed_event_days": 45
+    },
+    "760": {
+      "iso3": "SYR",
+      "coded_events": 20280,
+      "material_conflict_events": 6896,
+      "observed_event_days": 45
+    },
+    "762": {
+      "iso3": "TJK",
+      "coded_events": 1528,
+      "material_conflict_events": 249,
+      "observed_event_days": 44
+    },
+    "764": {
+      "iso3": "THA",
+      "coded_events": 20321,
+      "material_conflict_events": 2513,
+      "observed_event_days": 45
+    },
+    "768": {
+      "iso3": "TGO",
+      "coded_events": 738,
+      "material_conflict_events": 80,
+      "observed_event_days": 44
+    },
+    "772": {
+      "iso3": "TKL",
+      "coded_events": 18,
+      "material_conflict_events": 2,
+      "observed_event_days": 3
+    },
+    "776": {
+      "iso3": "TON",
+      "coded_events": 1107,
+      "material_conflict_events": 71,
+      "observed_event_days": 45
+    },
+    "780": {
+      "iso3": "TTO",
+      "coded_events": 6027,
+      "material_conflict_events": 810,
+      "observed_event_days": 45
+    },
+    "784": {
+      "iso3": "ARE",
+      "coded_events": 19550,
+      "material_conflict_events": 1147,
+      "observed_event_days": 45
+    },
+    "788": {
+      "iso3": "TUN",
+      "coded_events": 4491,
+      "material_conflict_events": 453,
+      "observed_event_days": 45
+    },
+    "792": {
+      "iso3": "TUR",
+      "coded_events": 32987,
+      "material_conflict_events": 4598,
+      "observed_event_days": 45
+    },
+    "795": {
+      "iso3": "TKM",
+      "coded_events": 2389,
+      "material_conflict_events": 47,
+      "observed_event_days": 44
+    },
+    "796": {
+      "iso3": "TCA",
+      "coded_events": 27,
+      "material_conflict_events": 0,
+      "observed_event_days": 4
+    },
+    "798": {
+      "iso3": "TUV",
+      "coded_events": 457,
+      "material_conflict_events": 17,
+      "observed_event_days": 39
+    },
+    "800": {
+      "iso3": "UGA",
+      "coded_events": 11539,
+      "material_conflict_events": 1026,
+      "observed_event_days": 45
+    },
+    "804": {
+      "iso3": "UKR",
+      "coded_events": 124097,
+      "material_conflict_events": 23109,
+      "observed_event_days": 45
+    },
+    "807": {
+      "iso3": "MKD",
+      "coded_events": 1165,
+      "material_conflict_events": 110,
+      "observed_event_days": 44
+    },
+    "818": {
+      "iso3": "EGY",
+      "coded_events": 44243,
+      "material_conflict_events": 5562,
+      "observed_event_days": 45
+    },
+    "826": {
+      "iso3": "GBR",
+      "coded_events": 287910,
+      "material_conflict_events": 36253,
+      "observed_event_days": 45
+    },
+    "831": {
+      "iso3": "GGY",
+      "coded_events": 669,
+      "material_conflict_events": 64,
+      "observed_event_days": 43
+    },
+    "832": {
+      "iso3": "JEY",
+      "coded_events": 4224,
+      "material_conflict_events": 592,
+      "observed_event_days": 45
+    },
+    "833": {
+      "iso3": "IMN",
+      "coded_events": 54,
+      "material_conflict_events": 5,
+      "observed_event_days": 12
+    },
+    "834": {
+      "iso3": "TZA",
+      "coded_events": 3639,
+      "material_conflict_events": 327,
+      "observed_event_days": 45
+    },
+    "840": {
+      "iso3": "USA",
+      "coded_events": 1724152,
+      "material_conflict_events": 256530,
+      "observed_event_days": 45
+    },
+    "850": {
+      "iso3": "VIR",
+      "coded_events": 855,
+      "material_conflict_events": 76,
+      "observed_event_days": 45
+    },
+    "854": {
+      "iso3": "BFA",
+      "coded_events": 2421,
+      "material_conflict_events": 343,
+      "observed_event_days": 45
+    },
+    "858": {
+      "iso3": "URY",
+      "coded_events": 1396,
+      "material_conflict_events": 63,
+      "observed_event_days": 45
+    },
+    "860": {
+      "iso3": "UZB",
+      "coded_events": 2790,
+      "material_conflict_events": 169,
+      "observed_event_days": 45
+    },
+    "862": {
+      "iso3": "VEN",
+      "coded_events": 9789,
+      "material_conflict_events": 1583,
+      "observed_event_days": 45
+    },
+    "882": {
+      "iso3": "WSM",
+      "coded_events": 1601,
+      "material_conflict_events": 85,
+      "observed_event_days": 45
+    },
+    "887": {
+      "iso3": "YEM",
+      "coded_events": 22651,
+      "material_conflict_events": 7330,
+      "observed_event_days": 45
+    },
+    "894": {
+      "iso3": "ZMB",
+      "coded_events": 3539,
+      "material_conflict_events": 248,
+      "observed_event_days": 45
+    }
+  }
+}

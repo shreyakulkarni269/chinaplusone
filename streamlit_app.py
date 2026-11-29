@@ -19,6 +19,7 @@ from sourcing_scenarios import reallocate
 
 ROOT = Path(__file__).resolve().parent
 ARTIFACTS = ROOT / "models" / "supplier-recommendations"
+GDELT_SNAPSHOT = ROOT / "gdelt_country_snapshot.json"
 IMPORTERS = {"IND": "India", "USA": "United States"}
 VIEWS = ("Market overview", "Portfolio", "Compare", "Scenario lab", "Model evidence")
 VIEW_HELP = {
@@ -41,6 +42,11 @@ def load_artifacts(predictions_modified, evaluation_modified):
 @st.cache_data(ttl=60, show_spinner=False)
 def load_published_release(dsn):
     return load_release(dsn)
+
+
+@st.cache_data(show_spinner=False)
+def load_gdelt_snapshot(modified):
+    return json.loads(GDELT_SNAPSHOT.read_text(encoding="utf-8"))
 
 
 def secret(name):
@@ -117,8 +123,9 @@ def filters(rows, evidence, source):
     market = frame.loc[frame["hs6"].eq(hs6)].sort_values(["probability", "country"], ascending=[False, True])
     product = str(products[hs6]) if pd.notna(products[hs6]) else hs6
     history = market_history(rows, importer, hs6).loc[lambda data: data["observation_year"].lt(year)]
+    gdelt = load_gdelt_snapshot(GDELT_SNAPSHOT.stat().st_mtime_ns) if GDELT_SNAPSHOT.is_file() else {}
     context = MarketContext(market, history, IMPORTERS[importer], product,
-                            year, cutoff, evidence["target_gain_pp"], evidence["editions"][str(cutoff)])
+                            year, cutoff, evidence["target_gain_pp"], evidence["editions"][str(cutoff)], gdelt)
     return context, frame, hs6, product_key
 
 
@@ -342,7 +349,7 @@ def show_chat(context, market_key):
                              help="Clear the conversation for this market. The dashboard filters stay selected."):
         history.clear()
         st.rerun()
-    prompts = {"Compare suppliers": "Compare the top two recommended suppliers.",
+    prompts = {"Compare suppliers": "Which of the two recommended suppliers should we assess first and why? Compare their observed trade and historical GDELT evidence.",
                "Test a shift": "What if we move 5 percentage points from China to the top two recommended suppliers?",
                "Check model accuracy": "How reliable was this forecast on the 2025 holdout?"}
     selected = None
@@ -351,15 +358,22 @@ def show_chat(context, market_key):
             for label, question in prompts.items():
                 if st.button(label, help=question):
                     selected = question
-    with st.container(height=230, border=True, autoscroll=True):
-        if not history:
-            with st.chat_message("assistant"):
-                st.write("Ask me to compare suppliers, test a shift away from China, or explain the model’s results.")
-        for message in history:
+
+    def show_messages(messages):
+        for message in messages:
             with st.chat_message(message["role"]):
                 st.markdown(message["content"])
                 if message.get("sources"):
                     st.caption("Evidence · " + " · ".join(message["sources"]))
+
+    with st.container(height=320, border=True, key=f"chat_transcript_{len(history)}"):
+        if not history:
+            with st.chat_message("assistant"):
+                st.write("Ask which supplier to assess first, how historical GDELT reports differ, or what happens if you move share away from China.")
+        if len(history) > 2:
+            with st.expander("Earlier in this conversation"):
+                show_messages(history[:-2])
+        show_messages(history[-2:])
     typed = st.chat_input("Ask a sourcing question or follow up", key=f"chat-{market_key}", max_chars=400)
     pending = typed or selected
     if not pending:
@@ -395,7 +409,7 @@ def show_chat_dock(context, market_key):
             title, close = st.columns([5, 1], vertical_alignment="center")
             with title:
                 section("Sourcing reasoning chat", "Ask a follow-up without losing your market context.",
-                        "The chat uses the published trade and model data for the currently selected market.")
+                        "The chat uses trade and forecast data for the selected market and the dated GDELT snapshot for historical country context.")
             close.button("Close chat", key="close_reasoning_chat", icon=":material/close:", type="tertiary",
                          help="Hide the panel and keep your conversation.", on_click=toggle_chat)
             show_chat(context, market_key)

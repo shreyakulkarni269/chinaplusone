@@ -4,7 +4,8 @@ import calendar
 import json
 import math
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import date
 from typing import Literal, TypedDict
 
 import pandas as pd
@@ -26,6 +27,7 @@ class MarketContext:
     cutoff: int
     target_gain: float
     report: dict
+    gdelt: dict = field(default_factory=dict)
 
     @property
     def shortlist(self):
@@ -63,20 +65,92 @@ def forecast(value):
     return f"{value:.1%}" if pd.notna(value) else "Unscored"
 
 
-def compare_countries(rows):
-    if len(rows) < 2:
-        return "Choose at least two distinct countries to compare.", "Candidate coverage"
-    scored = rows.dropna(subset=["probability"]).sort_values("probability", ascending=False)
-    sections = []
-    if len(scored) >= 2:
-        best, second = scored.iloc[0], scored.iloc[1]
-        gap = (best["probability"] - second["probability"]) * 100
-        sections.append(f"**{best['country']} leads {second['country']} by {gap:.1f} percentage points** in forecast probability.")
-    bullets = []
+def historical_risk(context, rows):
+    if not context.gdelt:
+        return "", None
+    available = context.gdelt["countries"]
+    counts, missing = [], []
     for row in rows.itertuples():
-        movement = f" · {row.ytd_share_change_pp:+.1f} pp year-to-date share change" if pd.notna(row.ytd_share_change_pp) else ""
-        bullets.append(f"- **{row.country}** · {forecast(row.probability)} forecast · {row.annual_share:.1%} prior-year share{movement}.")
-    return "\n\n".join([*sections, "\n".join(bullets)]), "Candidate comparison"
+        code = getattr(row, "partnerCode", None)
+        entry = available.get(str(int(code))) if pd.notna(code) else None
+        if entry:
+            counts.append((row.country, entry))
+        else:
+            missing.append(row.country)
+    if not counts:
+        return "**GDELT evidence**\n\nThe historical extract has no matched event data for these countries.", None
+    start, end = (date.fromisoformat(context.gdelt[key]) for key in ("window_start", "window_end"))
+    window = f"{start.day} {start:%b} to {end.day} {end:%b %Y}"
+    bullets = []
+    for country, entry in counts:
+        coded, material = entry["coded_events"], entry["material_conflict_events"]
+        bullets.append(f"- **{country}** · {material:,} material-conflict events out of {coded:,} coded GDELT records "
+                       f"({material / coded:.1%}). Events were observed on {entry['observed_event_days']} archive days.")
+    sections = [f"**GDELT evidence, {window}**", "\n".join(bullets)]
+    if len(counts) > 1:
+        rates = [(entry["material_conflict_events"] / entry["coded_events"], country) for country, entry in counts]
+        if min(rates)[0] != max(rates)[0]:
+            sections.append(f"{min(rates)[1]} had the lowest material-conflict share among the countries with data in this sample.")
+    if missing:
+        sections.append(f"No matched GDELT coverage for {', '.join(missing)}.")
+    sections.append("Use this news-based, country-level signal to prioritize due diligence. Check current conditions along the supplier’s production and shipping routes.")
+    return "\n\n".join(sections), f"GDELT 1.0 · {window} · AWS Gold event aggregates"
+
+
+def compare_countries(context, rows, priority, risk_only=False):
+    risk, risk_source = historical_risk(context, rows)
+    if risk_only:
+        return risk or "GDELT evidence is unavailable for this release.", [risk_source] if risk_source else ["Coverage limits"]
+
+    alternatives = rows.loc[rows["country"].ne("China")]
+    established = alternatives.dropna(subset=["annual_share"]).nlargest(2, "annual_share")
+    growing = alternatives.loc[alternatives["ytd_share_change_pp"].gt(0)].nlargest(1, "ytd_share_change_pp")
+    if established.empty:
+        takeaway = "Use the observed trade and historical event evidence below to assess these suppliers."
+    elif priority == "momentum" and not growing.empty:
+        first = growing.iloc[0]
+        takeaway = (f"**Shortlist {first['country']} for due diligence if recent growth matters most.** "
+                    f"It gained {first['ytd_share_change_pp']:.1f} percentage points year to date, the largest gain among the options compared.")
+    elif len(established) > 1:
+        first, second = established.iloc[0], established.iloc[1]
+        presence_difference = (f"{first['country']} already supplied {first['annual_share']:.1%} of this market’s imports in "
+                               f"{context.year - 1}, versus {second['annual_share']:.1%} for {second['country']}.")
+        if priority == "diversification":
+            takeaway = (f"**Use {first['country']} as the first option to assess and evaluate {second['country']} as a second source.** "
+                        f"{presence_difference} Splitting new orders across two approved suppliers would spread exposure.")
+        else:
+            takeaway = (f"**Start with {first['country']} for established supply.** {presence_difference} "
+                        f"{second['country']} offers another origin to evaluate for a smaller trial order.")
+    else:
+        first = established.iloc[0]
+        takeaway = (f"**{first['country']} already supplies this market.** Its {first['annual_share']:.1%} prior-year share "
+                    "gives you a basis for evaluating it as an additional sourcing origin.")
+
+    market_value = context.market.iloc[0].get("world_usd")
+    trade = []
+    for row in rows.itertuples():
+        if pd.notna(row.annual_share):
+            presence = f"Supplied {row.annual_share:.1%} of {context.year - 1} imports"
+            if pd.notna(market_value):
+                presence += f" (about {dollars(row.annual_share * market_value)})"
+        else:
+            presence = "Prior-year share unavailable"
+        momentum = (f" Then its share moved {row.ytd_share_change_pp:+.1f} pp year to date."
+                    if pd.notna(row.ytd_share_change_pp) else "")
+        trade.append(f"- **{row.country}**. {presence}.{momentum}")
+    sections = [takeaway, "**Observed trade**\n\n" + "\n".join(trade)]
+    sources = ["UN Comtrade · observed product trade"]
+    if risk:
+        sections.append(risk)
+    if risk_source:
+        sources.append(risk_source)
+    scored = alternatives.dropna(subset=["probability"])
+    if not scored.empty:
+        scores = ", ".join(f"{row.country} {forecast(row.probability)}" for row in scored.itertuples())
+        sections.append(f"**Forecast cross-check**\n\n{scores} for gaining at least {context.target_gain:g} pp by December {context.year}.")
+        sources.append("Validated XGBoost forecast")
+    sections.append("Before moving orders, verify available capacity, landed cost, lead times and quality with specific suppliers.")
+    return "\n\n".join(sections), sources
 
 
 def run_scenario(context, rows, points, weights):
@@ -109,27 +183,28 @@ def examine(context, instruction):
         intro = (f"**{rows.iloc[0]['country']} leads the shortlist.** The model estimates the chance of gaining at "
                  f"least {context.target_gain:g} percentage points by December {context.year}.")
         return "\n\n".join([intro, "\n".join(bullets)]), "Model rankings"
-    if mode in ("compare", "scenario"):
+    if mode in ("compare", "risk", "scenario"):
         requested = instruction.get("countries", [])
         if mode == "scenario" and requested:
             receivers = [name for name in requested if normalized_name(name) != "china"]
             if not receivers:
                 return "Choose alternative countries to receive the share shifted from China.", "Scenario inputs"
             requested = receivers
-        compare_china = mode == "compare" and any(normalized_name(name) == "china" for name in requested)
+        compare_china = mode in ("compare", "risk") and any(normalized_name(name) == "china" for name in requested)
         if compare_china:
             others = [name for name in requested if normalized_name(name) != "china"]
             rows, error = select_countries(context, others) if others else (context.market.iloc[:0], None)
             observed_share = context.market.iloc[0]["china_share"]
-            china = pd.DataFrame([{"country": "China", "annual_share": observed_share,
+            china = pd.DataFrame([{"country": "China", "partnerCode": 156, "annual_share": observed_share,
                                    "probability": float("nan"), "ytd_share_change_pp": float("nan")}])
             rows = china if rows.empty else pd.concat([china, rows], ignore_index=True)
         else:
             rows, error = select_countries(context, requested)
         if error or rows.empty:
             return error or "Choose a country from the published candidate list.", "Candidate coverage"
-        return (compare_countries(rows) if mode == "compare" else
-                run_scenario(context, rows, instruction.get("shift_pp"), instruction.get("weights")))
+        if mode == "scenario":
+            return run_scenario(context, rows, instruction.get("shift_pp"), instruction.get("weights"))
+        return compare_countries(context, rows, instruction.get("priority", "scale"), risk_only=mode == "risk")
     if mode == "dependency":
         baseline = context.market.iloc[0]
         share = baseline["china_share"]
@@ -151,7 +226,7 @@ def examine(context, instruction):
                 f"across {report['markets']} new markets. It found {outcomes['Correct flags']} of {report['positive']} gains "
                 f"and raised {outcomes['False alarms']} false alarms. The model measures a year-end share gain "
                 f"using trade data through {calendar.month_name[context.cutoff]}.", "2025 new-market holdout")
-    return "The published data covers trade shares, forecast probabilities, model validation and share-shift scenarios. This question needs evidence outside those data.", "Coverage limits"
+    return "I can compare observed trade, the historical GDELT snapshot, model forecasts and share-shift scenarios for this market.", "Coverage limits"
 
 
 def build_workflow(read_market, plan_question):
@@ -165,8 +240,8 @@ def build_workflow(read_market, plan_question):
 
     def analyze(state):
         responses = [examine(context, item) for item in state["plan"]]
-        return {"answer": "\n\n".join(answer for answer, _ in responses),
-                "sources": list(dict.fromkeys(source for _, source in responses))}
+        sources = [source for _, refs in responses for source in ([refs] if isinstance(refs, str) else refs)]
+        return {"answer": "\n\n".join(answer for answer, _ in responses), "sources": list(dict.fromkeys(sources))}
 
     graph = StateGraph(AnswerState)
     graph.add_node("plan_question", plan)
@@ -183,8 +258,9 @@ def gemini_planner(key):
     from pydantic import BaseModel, Field
 
     class ToolPlan(BaseModel):
-        tool: Literal["shortlist", "compare", "dependency", "scenario", "validation", "unsupported"]
+        tool: Literal["shortlist", "compare", "risk", "dependency", "scenario", "validation", "unsupported"]
         countries: list[str] = Field(default_factory=list, max_length=5)
+        priority: Literal["scale", "momentum", "diversification"] = "scale"
         shift_pp: float | None = None
         weights: list[float] = Field(default_factory=list, max_length=5)
 
@@ -195,9 +271,14 @@ def gemini_planner(key):
                 model=MODEL, contents=payload,
                 config=types.GenerateContentConfig(
                     system_instruction=("Plan a sourcing question for an analyst. Choose one or two tools. "
-                                        "shortlist explains recommendations, compare contrasts candidates, dependency reports China share, "
+                                        "Use compare when the user asks why a supplier is a good option, which is better, or how trade and risk compare. "
+                                        "Compare weighs observed trade with historical GDELT data. Set priority to momentum for recent share gains, "
+                                        "diversification for second-sourcing, or scale for established market presence. "
+                                        "Compare already includes GDELT, so use risk alone for questions specifically about historical event coverage. "
+                                        "Use shortlist to list candidates. Dependency reports China share, "
                                         "scenario reallocates China share, validation reports holdout metrics, and unsupported handles out of scope. "
                                         "Resolve references such as 'those two' using recent conversation. Copy country names from the market context. "
+                                        "Include China for compare or risk when the question uses it as a benchmark. "
                                         "For an explicitly named country outside that context, preserve its name so the tool can report missing data. "
                                         "For a scenario, list receiving countries only. China is always the source. "
                                         "Set shift_pp only to a number explicitly requested in this question or its referenced context. "
